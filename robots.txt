@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://samarboe.github.io/zh-zgjcw-com/sitemap.xml

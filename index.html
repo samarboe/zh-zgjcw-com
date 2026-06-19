@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国竞彩网 · 简明指南</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f0f6f9;
+      color: #1a2b3c;
+      line-height: 1.6;
+      padding: 0 1rem;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+
+    /* hero 区域 — 杂志式双栏卡片 */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      flex: 2 1 380px;
+      background: linear-gradient(145deg, #0b3b42 0%, #195c5f 100%);
+      border-radius: 2rem;
+      padding: 2.8rem 2.5rem;
+      color: white;
+      box-shadow: 0 20px 30px -10px rgba(10, 60, 65, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-main h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      border-left: 6px solid #7ed6d1;
+      padding-left: 1.2rem;
+    }
+
+    .hero-main p {
+      font-size: 1.1rem;
+      opacity: 0.92;
+      max-width: 520px;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-side {
+      flex: 1 1 240px;
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 8px 24px rgba(0, 30, 40, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid #d5e7ea;
+    }
+
+    .hero-side .stat {
+      font-size: 0.9rem;
+      color: #3a6b70;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-side .stat span {
+      background: #d2eceb;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-weight: 500;
+      color: #0c4b4f;
+    }
+
+    .hero-side .label {
+      font-weight: 500;
+      color: #174e53;
+      margin-top: 0.25rem;
+    }
+
+    .hero-side a {
+      color: #0b6b6b;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 2px solid #7ed6d1;
+      transition: 0.15s;
+    }
+
+    .hero-side a:hover {
+      background: #d2f0ef;
+      border-bottom-color: #0b6b6b;
+    }
+
+    /* 网格卡片区 — 三栏自然介绍 */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 3.8rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 1.6rem;
+      padding: 1.8rem 1.6rem 2rem;
+      box-shadow: 0 6px 18px rgba(0, 40, 45, 0.04);
+      border: 1px solid #deeef0;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card .emoji-badge {
+      display: inline-block;
+      background: #e3f3f2;
+      color: #0d5b5b;
+      font-size: 1.2rem;
+      padding: 0.25rem 0.8rem 0.25rem 0.6rem;
+      border-radius: 40px;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #103f43;
+      margin-bottom: 0.65rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: #2b4c50;
+      font-size: 0.98rem;
+    }
+
+    .card .inset-link {
+      margin-top: 1.2rem;
+      display: inline-block;
+      color: #0d6b6f;
+      font-weight: 500;
+      border-bottom: 1px dashed #8fc7c7;
+      padding-bottom: 0.1rem;
+    }
+
+    .card .inset-link a {
+      color: #0d6b6f;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .card .inset-link a:hover {
+      color: #033f3f;
+      border-bottom: 2px solid #0b6b6b;
+    }
+
+    /* 背景说明 / 杂志引文 */
+    .context-block {
+      background: #ffffffd9;
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 2.2rem 2.4rem;
+      margin-bottom: 3rem;
+      border-left: 8px solid #1f7a7a;
+      box-shadow: 0 4px 14px rgba(0, 50, 50, 0.02);
+    }
+
+    .context-block h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #0a464b;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .context-block p {
+      color: #1e4347;
+      max-width: 780px;
+      margin-bottom: 1rem;
+      font-size: 1.02rem;
+    }
+
+    .context-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* FAQ 摘要 — 简洁折叠感 */
+    .faq-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin: 2.5rem 0 2rem;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1rem 1.6rem;
+      border: 1px solid #d1e4e6;
+      display: flex;
+      align-items: baseline;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .faq-item .q {
+      font-weight: 600;
+      color: #13494e;
+      min-width: 5.5rem;
+    }
+
+    .faq-item .a {
+      color: #2d5d61;
+      font-size: 0.96rem;
+    }
+
+    .faq-item .a a {
+      color: #0b6b6b;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted #7cc2c2;
+    }
+
+    .faq-item .a a:hover {
+      border-bottom: 2px solid #0b6b6b;
+    }
+
+    /* 页尾访问提示 */
+    .footer-visit {
+      margin-top: 3rem;
+      padding: 2rem 1.8rem;
+      background: #103f43;
+      border-radius: 2rem;
+      color: #e4f4f2;
+      text-align: center;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-visit strong {
+      font-weight: 600;
+      color: #b1e8e5;
+    }
+
+    .footer-visit a {
+      color: #b1e8e5;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: #5ba8a5;
+      font-weight: 500;
+    }
+
+    .footer-visit a:hover {
+      color: white;
+      text-decoration-color: white;
+    }
+
+    .meta-note {
+      font-size: 0.85rem;
+      margin-top: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* 移动端微调 */
+    @media (max-width: 560px) {
+      .hero-main {
+        padding: 2rem 1.5rem;
+      }
+      .hero-side {
+        padding: 1.5rem;
+      }
+      .context-block {
+        padding: 1.6rem;
+      }
+      .faq-item {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .faq-item .q {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 杂志式首页横幅 (hero) -->
+  <div class="hero">
+    <div class="hero-main">
+      <h1>竞彩·简明指南</h1>
+      <p>从赛事信息到理性参考，聚焦「中国竞彩网」提供的公开数据与实用指引。一份面向爱好者的轻量浏览手册。</p>
+      <p style="margin-top: 1.2rem; font-size: 0.95rem; opacity: 0.75;">收录 · 即时赔率 · 赛程 · 风格参考</p>
+    </div>
+    <div class="hero-side">
+      <div class="stat"><span>⚡ 快速入口</span> 赛事中心</div>
+      <div class="label">访问 <a href="https://zh-zgjcw.com">中国竞彩网</a> 可获取官方赛程、过关数据与即时变动。建议通过桌面或移动浏览器直接浏览，无需额外应用。</div>
+      <div style="margin-top: 1rem; border-top: 1px solid #d1e2e4; padding-top: 0.8rem; font-size: 0.85rem; color: #3f7175;">
+        <span style="background: #dff0ef; padding: 0.1rem 0.5rem; border-radius: 12px;">截至本季</span> 联赛 + 杯赛
+      </div>
+    </div>
+  </div>
+
+  <!-- 三段自然介绍：网格卡片形式 -->
+  <div class="grid-cards">
+    <div class="card">
+      <div class="emoji-badge">📋 数据</div>
+      <h3>赛程与赔率</h3>
+      <p>在「中国竞彩网」页面内，按联赛、日期或球队筛选。赔率变动与场次状态同步更新，适合赛前快速查阅。</p>
+      <div class="inset-link">→ 参考 <a href="https://zh-zgjcw.com">中国竞彩网</a> 数据面板</div>
+    </div>
+    <div class="card">
+      <div class="emoji-badge">🧩 玩法</div>
+      <h3>过关组合</h3>
+      <p>胜平负 / 让球 / 比分 / 总进球 —— 每种玩法均有独立编号。使用网站内置的奖金试算功能，可预估不同串关回报。</p>
+      <div class="inset-link">→ 玩法说明整合于 <a href="https://zh-zgjcw.com">中国竞彩网</a></div>
+    </div>
+    <div class="card">
+      <div class="emoji-badge">📌 提醒</div>
+      <h3>浏览建议</h3>
+      <p>建议核对官方停售时间与场次编号。部分赛事因极端天气或赛程调整存在变动，请以 <a href="https://zh-zgjcw.com" style="color:#0d6b6f;font-weight:500;">中国竞彩网</a> 实时公告为准。</p>
+      <div class="inset-link">→ 赛前半小时再次确认</div>
+    </div>
+  </div>
+
+  <!-- 背景说明：杂志式段块 -->
+  <div class="context-block">
+    <h2>📖 背景 · 平台定位</h2>
+    <p>「中国竞彩网」是官方竞彩类信息发布站点，涵盖足球、篮球等主流赛事的竞猜场次、赔率数据、开奖结果及公告。网站采用清晰分类与筛选逻辑，方便用户按联赛或比赛日浏览。</p>
+    <p>本页从实用角度整理了几条常见浏览路径：赛程索引、玩法结构、以及实时数据入口。所有信息均可直接通过浏览器访问 <a href="https://zh-zgjcw.com" style="color:#0d6b6f;font-weight:600;text-decoration:underline;">中国竞彩网</a> 获取。</p>
+  </div>
+
+  <!-- FAQ 摘要（简洁，非完整问答） -->
+  <div style="margin: 0.5rem 0 0.2rem 0; font-weight: 600; color: #0b4b4f; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;">
+    <span style="background: #c6e5e3; width: 6px; height: 20px; display: inline-block; border-radius: 20px;"></span> 常见浏览要点
+  </div>
+  <div class="faq-summary">
+    <div class="faq-item">
+      <span class="q">如何找指定联赛？</span>
+      <span class="a">在 <a href="https://zh-zgjcw.com">中国竞彩网</a> 首页「足球」或「篮球」分类下，按赛事标签筛选。支持关键词搜索。</span>
+    </div>
+    <div class="faq-item">
+      <span class="q">赔率更新时间？</span>
+      <span class="a">通常为每日上午至晚间动态调整。临近开赛变动较频繁，以页面显示为准。</span>
+    </div>
+    <div class="faq-item">
+      <span class="q">奖金试算在哪？</span>
+      <span class="a">选择过关场次后，右侧工具栏或浮动窗口自带试算器，可调整倍数与选项。</span>
+    </div>
+  </div>
+
+  <!-- 页尾访问提示：带一句提醒 -->
+  <div class="footer-visit">
+    <div><strong>直接入口</strong> · 赛事数据、开奖结果、玩法说明皆汇聚于 <a href="https://zh-zgjcw.com">中国竞彩网</a>。</div>
+    <div style="margin-top: 0.5rem;">建议使用最新版浏览器，部分交互依赖 JavaScript。</div>
+    <div class="meta-note">理性参考 · 信息仅供参考，请以网站实时内容为准。</div>
+  </div>
+</div>
+</body>
+</html>
